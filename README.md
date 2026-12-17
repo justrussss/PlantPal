@@ -1,16 +1,53 @@
-# React + Vite
+# PlantPal: Home Plant Care Reminder System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+PlantPal helps you keep a consistent plant care routine. Add your plants, set how often each needs
+water and fertilizer, and PlantPal works out what is due, what is overdue, and what is coming up.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **No login needed:** open the app and start adding plants. Your data stays in your browser.
+- **Plant profiles:** name, type, notes, photo, watering and fertilizing intervals.
+- **Automatic schedules:** the next due date is worked out from the last time you logged each task.
+- **Custom reminders:** add your own tasks (mist, prune, repot...) with their own intervals.
+- **Seasonal watering:** optionally water about 50% less often in winter and 20% more often in summer.
+- **Dashboard:** overdue, due today and upcoming (7 days) tasks, with one-click **Done**, plus plant search.
+- **Reminders:** an in-app toast, a bell with the overdue count, and optional browser notifications.
+- **Logging:** pick the date of a task, undo the last log, or delete any log entry.
+- **Care tips:** built-in guide for common plants with suggested intervals you can apply.
+- **Profile page:** display name, notification settings, achievements, and an option to erase your data.
+- **Demo data:** "Load sample plants" fills the dashboard with overdue, due-today and upcoming tasks.
 
-## React Compiler
+## Run it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm test         # unit and UI tests
+npm run lint
+npm run build    # production build in dist/
+```
 
-## Expanding the ESLint configuration
+## Tech
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React 19, React Router 7, Vite 7, date-fns, Vitest + Testing Library.
+
+## How data is stored
+
+Everything (plants, photos, settings) is stored in your browser's `localStorage`. Data does not sync between
+devices or browsers, and clearing site data erases it. There are no accounts.
+
+## Project structure
+
+```
+src/
+  components/   Header, PlantCard, PlantForm, TaskList, NotificationManager, ...
+  pages/        Dashboard, PlantDetails, Profile, NotFound
+  state/        PlantContext
+  utils/        schedule, tasks, plants, careTips, achievements, notifications, image, sample
+  __tests__/    schedule, tasks and app tests
+```
+
+## Roadmap
+
+See [PLAN.md](PLAN.md). Not built yet: cloud sync (Firebase), AI-generated care suggestions,
+and a global chat. Each needs an external service or API key.
